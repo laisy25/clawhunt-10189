@@ -1,5 +1,5 @@
 GLASSHOUSE CROSS-CHECK (content files; evidence/ and caches excluded)
-our content files: 60
+our content files: 61
 
 9836: 61 content files, identical content hashes: 0
 10718: 21 content files, identical content hashes: 0
