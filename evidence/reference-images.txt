@@ -1,0 +1,5 @@
+OK   level-1-desktop.png  019458c4ecd8d471d27fb3719f7cec4272babd34303e7fa092ed35db9f9ad197
+OK   level-1-mobile.png  8c1da938c97c055d166e9dd0ef20efb231050996f8c63ea8e68820e70744500a
+OK   level-2-hint.png  afa442dc634afa529953fd1f070f8c77f182dc27d6a9940ceb23bbe497853992
+OK   win-state.png  2695917b541be378145151692ef760ff02cd692b4f3edf15ab95b95eeed78ff1
+REFERENCE IMAGES OK: 4/4 byte-identical

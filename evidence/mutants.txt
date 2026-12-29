@@ -1,0 +1,12 @@
+MUTANTS: 10/10 caught
+
+M01 CAUGHT | 出口不校验夜光兰即可进入 | Node: 出口未集齐三盆兰时不可进入
+M02 CAUGHT | 剪藤次数用完后仍可进入枯枝 | Node: 无剪藤次数时枯枝视为墙
+M03 CAUGHT | 单向藤帘忽略进入方向 | Node: 单向藤帘只接受箭头方向进入
+M04 CAUGHT | 等待时巡逻不前进（相位推进错误） | Node: 等待消耗一回合并推进追迹
+M05 CAUGHT | 引路成功不扣次数 | Playwright: 引路成功后剩余次数应减一
+M06 CAUGHT | 更差成绩覆盖最佳 | Node: 更差成绩不得覆盖最佳
+M07 CAUGHT | 2 星阈值少 1 回合 | Node: 最优 +4 仍应为 2 星
+M08 CAUGHT | 引路求解忽略巡逻碰撞 | Node: 引路路径必须逐步避开追迹
+M09 CAUGHT | 无安全路线时仍扣引路次数 | Playwright: 无安全路线时不扣引路次数
+M10 CAUGHT | 参考数据副本偏离输入（且清单失配） | pytest: 副本必须与 input 字节一致且匹配清单

@@ -1,0 +1,26 @@
+{
+  "schema": "glasshouse-identify-v1",
+  "title": "雨夜温室 · 提灯寻兰",
+  "files": {
+    "brief.md": {
+      "sha256": "8ba075d282f888d6c5070ec63453c27478bfcc02d444eb69480ac0a0d42eca58",
+      "bytes": 12978
+    },
+    "input/levels.json": {
+      "sha256": "af052cb49eaee3c4d13ff221605a60d7438de660f3bd9c2350a7bb47fcd56250",
+      "bytes": 3955
+    },
+    "input/config.json": {
+      "sha256": "5dce931e00d0a66133315a01f05a59b97396f7dd7df44718e48739b8a8d03e48",
+      "bytes": 337
+    },
+    "input/tokens.json": {
+      "sha256": "89129fd80d5fdda5b447324abe768587ef24c73f90a41e77c58e9a3f7d8adaf9",
+      "bytes": 1552
+    }
+  },
+  "brief": "8ba075d282f888d6c5070ec63453c27478bfcc02d444eb69480ac0a0d42eca58",
+  "data": "2325213d083d084e8adfb11bc25ee065aa6b6f89b15b8835f27ba8e69ab77460",
+  "key": "ca3fddf8f756188a9f75272568f50d2475888a2540bd7666afde6574c2c9475f",
+  "note": "brief=sha256(brief.md); data=sha256(sorted name+NUL+bytes+NUL over input/levels.json,config.json,tokens.json); key=sha256(brief+NUL+data)."
+}

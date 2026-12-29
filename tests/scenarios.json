@@ -1,0 +1,12 @@
+{
+  "note": "由 verifier/oracle.py 的状态搜索生成；test_pack.py 会重新验证。",
+  "no_route": {
+    "level": "L3",
+    "actions": "DDDDRRRURURRRRDDDDDDDDDDLLUUUUUULLLLLRDDR"
+  },
+  "caught": {
+    "L1": "RRRRRRDD",
+    "L2": "RDDD",
+    "L3": "DDDDRRU"
+  }
+}

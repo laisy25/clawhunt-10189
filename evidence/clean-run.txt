@@ -1,0 +1,12 @@
+clean copy: temporary directory (only reference/ copied)
+reference data SHA-256 levels=af052cb49eaee3c4d13ff221605a60d7438de660f3bd9c2350a7bb47fcd56250
+browser: chromium (Playwright 1.62.0)
+loaded: 雨篱初径
+L1 雨篱初径: optimal=85 ui_turns=85 stars=3 best=85 OK
+L2 藤帘回廊: optimal=104 ui_turns=104 stars=3 best=104 OK
+L3 守夜深处: optimal=144 ui_turns=144 stars=3 best=144 OK
+external_requests: []
+page_errors: []
+console_errors: []
+failed_requests: []
+CLEAN RUN PASS

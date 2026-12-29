@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="full" data-phase="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="雨夜温室 · 提灯寻兰：一座玻璃温室里的三夜迷宫，提灯人要在雨停前找回三盆夜光兰。">
+  <title>雨夜温室 · 提灯寻兰</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071a17'/%3E%3Ccircle cx='32' cy='34' r='14' fill='%23ffcf7a'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23fff0c8'/%3E%3Cpath d='M32 12v8' stroke='%23ffcf7a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#board">跳到迷宫棋盘</a>
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>夜游温室 · 互动装置</p>
+        <h1>雨夜温室<span class="title-sep" aria-hidden="true">·</span><em>提灯寻兰</em></h1>
+        <p class="lede">闭馆后的玻璃穹顶下，三盆夜光兰在雨声里醒来。提灯穿过绿篱迷宫，避开守夜萤，把它们一盆一盆地带回门口。</p>
+      </div>
+      <div class="night-card" aria-label="夜游时间">
+        <span class="night-label">闭馆后</span>
+        <span class="night-time">21:40</span>
+        <span class="night-rule" aria-hidden="true"></span>
+        <span class="night-caption">雨 · 东北风 2 级</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-card" aria-labelledby="level-title">
+        <header class="stage-head">
+          <div class="level-copy">
+            <p class="stage-kicker" id="level-kicker" data-testid="level-kicker">第一夜</p>
+            <h2 id="level-title" data-testid="level-title">雨篱初径</h2>
+          </div>
+          <div class="level-switch" role="group" aria-label="选择关卡">
+            <button type="button" class="level-chip is-active" data-level-index="0" data-testid="level-chip-0" aria-pressed="true"><span class="chip-num">01</span>雨篱初径</button>
+            <button type="button" class="level-chip" data-level-index="1" data-testid="level-chip-1" aria-pressed="false"><span class="chip-num">02</span>藤帘回廊</button>
+            <button type="button" class="level-chip" data-level-index="2" data-testid="level-chip-2" aria-pressed="false"><span class="chip-num">03</span>守夜深处</button>
+          </div>
+        </header>
+
+        <div class="hud" aria-label="当前进度">
+          <div class="hud-item hud-orchids"><span>夜光兰</span><strong data-testid="hud-orchids" data-value="0">0 / 3</strong></div>
+          <div class="hud-item"><span>回合</span><strong data-testid="hud-turns" data-value="0">0</strong></div>
+          <div class="hud-item"><span>最佳</span><strong data-testid="hud-best" data-value="">—</strong></div>
+          <div class="hud-item"><span>3★ 最优</span><strong data-testid="hud-optimal" data-value="">—</strong></div>
+          <div class="hud-item"><span>引路</span><strong data-testid="hud-hints" data-value="2">2</strong></div>
+          <div class="hud-item"><span>剪藤</span><strong data-testid="hud-cuts" data-value="2">2</strong></div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="board" data-testid="board" tabindex="0" role="img" aria-label="雨夜温室迷宫棋盘"></canvas>
+        </div>
+
+        <div class="stage-foot">
+          <ul class="legend" aria-label="图例">
+            <li><span class="legend-glyph glyph-player" aria-hidden="true"></span>提灯人</li>
+            <li><span class="legend-glyph glyph-orchid" aria-hidden="true"></span>夜光兰</li>
+            <li><span class="legend-glyph glyph-guard" aria-hidden="true"></span>守夜萤</li>
+            <li><span class="legend-glyph glyph-branch" aria-hidden="true"></span>枯枝</li>
+            <li><span class="legend-glyph glyph-gate" aria-hidden="true"></span>藤帘</li>
+            <li><span class="legend-glyph glyph-exit" aria-hidden="true"></span>出口</li>
+          </ul>
+          <p class="status-line" data-testid="status-line">灯还亮着。三盆兰在等你。</p>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="提灯人的行囊与操作">
+        <section class="panel hint-panel" aria-labelledby="hint-title">
+          <header class="panel-head">
+            <h3 id="hint-title">引路</h3>
+            <span class="panel-meta" data-testid="hint-charges-label">余 2 次</span>
+          </header>
+          <p class="hint-message" data-testid="hint-message">按当前回合，引路会避开守夜萤，给出最短安全路线。</p>
+          <div class="hint-actions" data-testid="hint-actions" data-actions="" aria-label="接下来三步"></div>
+          <p class="hint-remaining" data-testid="hint-remaining" data-remaining=""></p>
+        </section>
+
+        <div class="play-controls">
+          <section class="controls" aria-label="操作按钮">
+            <button class="btn btn-primary" type="button" id="hint-btn" data-testid="hint-btn"><span class="btn-icon" aria-hidden="true">✦</span><span>引路</span><kbd>H</kbd></button>
+            <button class="btn" type="button" id="wait-btn" data-testid="wait-btn"><span class="btn-icon" aria-hidden="true">◌</span><span>等候</span><kbd>Space</kbd></button>
+            <button class="btn btn-ghost" type="button" id="restart-btn" data-testid="restart-btn"><span class="btn-icon" aria-hidden="true">↺</span><span>重开本关</span><kbd>R</kbd></button>
+          </section>
+
+          <section class="dpad-wrap" aria-label="触屏方向键">
+            <div class="dpad">
+              <button type="button" class="dpad-btn dpad-up" data-action="U" data-testid="dpad-up" aria-label="向上走">↑</button>
+              <button type="button" class="dpad-btn dpad-left" data-action="L" data-testid="dpad-left" aria-label="向左走">←</button>
+              <button type="button" class="dpad-btn dpad-wait" data-action="W" data-testid="dpad-wait" aria-label="原地等候一回合">停</button>
+              <button type="button" class="dpad-btn dpad-right" data-action="R" data-testid="dpad-right" aria-label="向右走">→</button>
+              <button type="button" class="dpad-btn dpad-down" data-action="D" data-testid="dpad-down" aria-label="向下走">↓</button>
+            </div>
+            <p class="dpad-note">触屏或鼠标点按，每按一格走一步。</p>
+          </section>
+        </div>
+
+        <section class="panel help-panel" aria-labelledby="help-title">
+          <h3 id="help-title">夜行须知</h3>
+          <ul>
+            <li>方向键 / WASD 逐格移动；空格原地等候一回合。</li>
+            <li>找齐 <strong>3 盆夜光兰</strong> 后，出口才打开。</li>
+            <li>首次踏入枯枝会消耗 1 次剪藤；藤帘只允许按箭头方向进入。</li>
+            <li>守夜萤沿虚线闭环巡行；回合末与它同格即被发现。</li>
+            <li>每关 2 次引路；按最优回合评 1–3 星，最佳成绩存于本机。</li>
+          </ul>
+        </section>
+        <p class="storage-note" data-testid="storage-note" hidden>本机存储不可用，最佳成绩仅在本次有效。</p>
+      </aside>
+    </main>
+
+    <footer class="colophon">
+      <span>雨夜温室 · 提灯寻兰</span>
+      <span aria-hidden="true">◆</span>
+      <span>三夜迷宫序列</span>
+      <span aria-hidden="true">◆</span>
+      <span>灯还亮着，慢慢走。</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" data-testid="toast" role="status" aria-live="polite"></div>
+  <p class="sr-only" id="board-live" aria-live="polite" aria-atomic="true"></p>
+
+  <div class="overlay" id="win-overlay" data-testid="win-overlay" hidden>
+    <section class="modal win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title" aria-describedby="win-summary">
+      <p class="modal-kicker">本夜收束</p>
+      <h2 id="win-title" data-testid="win-title">雨停之前，兰已归位。</h2>
+      <p class="win-stars" data-testid="win-stars" data-stars="3" aria-label="三星">★★★</p>
+      <p class="modal-copy" id="win-summary" data-testid="win-summary"></p>
+      <p class="record" data-testid="win-record" hidden>新纪录 · 本关最佳已刷新</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-testid="win-next">下一关</button>
+        <button class="btn btn-ghost" type="button" data-testid="win-replay">重玩本关</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="caught-overlay" data-testid="caught-overlay" hidden>
+    <section class="modal caught-modal" role="dialog" aria-modal="true" aria-labelledby="caught-title" aria-describedby="caught-copy">
+      <p class="modal-kicker">守夜萤掠过</p>
+      <h2 id="caught-title">被守夜萤发现了。</h2>
+      <p class="modal-copy" id="caught-copy">灯笼晃了一下，这一夜重新来过。最佳成绩不会被改写。</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-testid="caught-retry">再试一次</button>
+      </div>
+    </section>
+  </div>
+
+  <noscript><p class="noscript">这个温室需要 JavaScript 才能点亮。请在浏览器中启用 JavaScript 后重新打开 reference/index.html。</p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

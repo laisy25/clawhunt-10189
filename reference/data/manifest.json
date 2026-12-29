@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "reference/data 是 input/ 的副本；本清单由 scripts/sync_data.py 生成。",
+  "files": {
+    "levels.json": {
+      "sha256": "af052cb49eaee3c4d13ff221605a60d7438de660f3bd9c2350a7bb47fcd56250",
+      "bytes": 3955
+    },
+    "config.json": {
+      "sha256": "5dce931e00d0a66133315a01f05a59b97396f7dd7df44718e48739b8a8d03e48",
+      "bytes": 337
+    },
+    "tokens.json": {
+      "sha256": "89129fd80d5fdda5b447324abe768587ef24c73f90a41e77c58e9a3f7d8adaf9",
+      "bytes": 1552
+    }
+  }
+}

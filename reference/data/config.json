@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "雨夜温室 · 提灯寻兰",
+  "rules": {
+    "orchidCount": 3,
+    "cutCharges": 2,
+    "hintCharges": 2,
+    "star2Extra": 4,
+    "hintPreview": 3
+  },
+  "storage": {
+    "bestKey": "glasshouse-nightwatch.best.v1"
+  },
+  "timing": {
+    "moveMs": 110,
+    "patrolStepMs": 140,
+    "toastMs": 1800
+  }
+}
