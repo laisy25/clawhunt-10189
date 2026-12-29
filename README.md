@@ -38,6 +38,7 @@ python -m http.server 8080
 | 三关全局最优回合（独立 Python oracle） | L1 **85**、L2 **104**、L3 **144**；全部数据校验通过 | `evidence/oracle.txt`、`evidence/oracle.json` |
 | Node 规则/进度自测 | **20 / 20** 通过 | `evidence/node-tests.txt` |
 | Chromium 验收检查（浏览器 + 静态/数据/场景校验） | 通过；原始列表见文件 | `evidence/tests.txt` |
+| 2★ / 1★ 胜利边界（浏览器） | L1 以 **89** 回合通关 → 2★，以 **91** 回合通关 → 1★；摘要、最佳与星数一致 | `tests/test_browser.py::test_win_overlay_star_boundaries_2_and_1`、`evidence/tests.txt` |
 | Firefox 冒烟（`-m smoke`） | 通过 | `evidence/firefox-smoke.txt` |
 | 10 个语义变异体 | **10 / 10** 被指定检查捕获 | `evidence/mutants.json`、`evidence/mutants.txt` |
 | 清理环境复跑（只复制 `reference/`，禁外链） | 三关均按最优回合通关、3★；无外网请求、无 page/console error；**CLEAN RUN PASS** | `evidence/clean-run.txt` |
@@ -129,7 +130,7 @@ python cross_check.py --root . --other 9836=/tmp/9836 --other 10718=/tmp/10718
 
 - 参考成品是题目包内的紧凑参考实现，不是生产级展陈软件：无后端、无账号、无云存档、无音效、无社交/排行，无真实观众数据。 
 - 不提供 WebKit/Safari 或真机的逐像素保证；自动化覆盖 Chromium 全流程与 Firefox 冒烟。 
-- 星级边界在规则层有 Node 测试；浏览器 UI 以最优通关验证 3★，2★/1★ 的界面边界属于 rubric 的人工抽查项，未额外生成一套截图。 
+- 3★ 由三关最优通关在浏览器中验证；2★/1★ 的胜利界面由 L1 的 89/91 回合浏览器用例验证。2★/1★ 没有另生成参考截图；参考图只覆盖三关最优的 3★ 胜利态，这一视觉项仍可按 rubric 人工核对。 
 - `rubric.md` 的 V3/V4/V7 有一部分是人工二值判断（层次、形状/图例、对比度抽样），不能由测试数量代替。 
 - D4 的“0 相同”只覆盖可公开取得的样本；语义/全平台去重仍需平台侧确认。
 

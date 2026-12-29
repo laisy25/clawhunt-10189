@@ -26,7 +26,7 @@
 | F12 | 零构建、零外网、零运行时依赖、双浏览器 | 自动 | `scripts/clean_run.py` → `evidence/clean-run.txt`；`test_page_loads_clean_without_external_requests`；`evidence/firefox-smoke.txt` |
 | Q1 | 三关最优回合 85/104/144、HUD/引路/通关一致 | 自动（闸门） | `verifier/oracle.py` → `evidence/oracle.json`；`test_oracle_validates_all_levels_and_optima`；Node“最优回合、解路径与参考值一致”；三关胜利用例 |
 | Q2 | 干净环境只复制 reference 跑完三关、无外网/报错 | 自动（闸门） | `scripts/clean_run.py` → `evidence/clean-run.txt` |
-| Q3 | opt→3★、opt+4→2★、opt+5→1★ | 自动 + 规则抽查 | Node“评星阈值”；三关胜利用例的 3★ 与 win-stars；2★/1★ 边界可由规则函数复核 |
+| Q3 | opt→3★、opt+4→2★、opt+5→1★ | 自动 | Node“评星阈值”；三关胜利用例的 3★ 与 win-stars；`test_win_overlay_star_boundaries_2_and_1`（L1 89→2★、91→1★） |
 | Q4 | 每关 3 兰、2 引路、2 剪藤、预览 3、哈希 | 自动 | Node“三关可编译，初始状态合法，规则次数一致”；`test_page_loads_clean_without_external_requests`；`test_reference_data_is_byte_identical_to_input_and_manifest_matches` |
 | Q5 | 引路合法性/最短性/无路不扣与 oracle 一致 | 自动 | `test_hint_matches_oracle_and_consumes_one_charge`、`test_hint_is_state_aware_after_moves`、`test_hint_no_route_does_not_consume_charge`；`evidence/oracle.txt` |
 | Q6 | 最佳：更差/失败/重开不破坏、存储异常不崩溃 | 自动 | Node“更好成绩更新，更差成绩不覆盖，返回新对象”；`test_best_is_not_overwritten_by_a_worse_result`、`test_caught_resets_run_and_preserves_best`、`test_restart_resets_run_and_keeps_best`、`test_storage_unavailable_falls_back_to_memory` |

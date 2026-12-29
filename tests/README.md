@@ -15,11 +15,11 @@
 | --- | --- | --- |
 | `reference/tests/rules.test.mjs` | 规则内核：编译、最优、移动/等待、巡逻、碰撞、兰、出口、枯枝、单向、星级、求解安全 | 14 |
 | `reference/tests/progress.test.mjs` | 最佳读写、脏数据、异常降级、更差成绩不覆盖 | 6 |
-| `tests/test_browser.py` | Chromium 全流程：加载、布局、键盘/触屏、引路、无路、次数用尽、失败、三关最优通关、最佳/存储、切关/重开、焦点与可访问性 | 24 |
+| `tests/test_browser.py` | Chromium 全流程：加载、布局、键盘/触屏、引路、无路、次数用尽、失败、三关最优通关、2★/1★ 胜利边界（L1 89/91 回合）、最佳/存储、切关/重开、焦点与可访问性 | 26 |
 | `tests/test_pack.py` | 四部分、数据副本/manifest、参考图尺寸/哈希、无外链、来源许可、rubric 结构、oracle、场景复核、evidence 与 Node 子进程 | 11 |
 | Firefox 冒烟（`-m smoke`） | 加载、基础键位、引路扣次、第 1 关最优通关 | 4 |
 
-合计：Chromium 全套 **35 项**（24 + 11），Node **20 项**，Firefox 冒烟 **4 项**。数量以 `evidence/tests.txt`、`evidence/node-tests.txt`、`evidence/firefox-smoke.txt` 的原始输出为准。
+合计：Chromium 全套 **37 项**（26 + 11），Node **20 项**，Firefox 冒烟 **4 项**。数量以 `evidence/tests.txt`、`evidence/node-tests.txt`、`evidence/firefox-smoke.txt` 的原始输出为准。
 
 ## 运行
 
@@ -52,7 +52,7 @@ node --test reference/tests/rules.test.mjs reference/tests/progress.test.mjs
 ## 不覆盖的内容
 
 - 视觉层次、形状/图例与对比度抽样中属于人工判断的部分（rubric V3/V4/V7 的一部分）。
-- 3 星阈值规则有 Node 测试，浏览器以最优通关验证 3★；2★/1★ 的胜利界面边界没有单独的截图/UI 断言，属于人工抽查项。
+- 3★ 由三关最优通关在浏览器中验证；2★/1★ 的胜利界面边界由 L1 的 89/91 回合浏览器用例断言。2★/1★ 没有另生成参考截图；这属于视觉素材覆盖范围，不是规则断言的缺口。
 - WebKit/Safari、真机、音频、性能基准、跨操作系统逐像素一致。
 - 未公开的其他投稿/客户版本的查重。
 

@@ -72,7 +72,7 @@
       "caught": true,
       "returncode": 1,
       "syntax_or_import_hint": false,
-      "excerpt": "        page.get_by_test_id(\"hint-btn\").click()\n        hint = read_hint(page)\n>       assert hint[\"hints\"] == 1\nE       assert 2 == 1\ntests\\test_browser.py:156: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_browser.py::test_hint_matches_oracle_and_consumes_one_charge\n1 failed in 4.32s"
+      "excerpt": "        page.get_by_test_id(\"hint-btn\").click()\n        hint = read_hint(page)\n>       assert hint[\"hints\"] == 1\nE       assert 2 == 1\ntests\\test_browser.py:156: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_browser.py::test_hint_matches_oracle_and_consumes_one_charge\n1 failed in 4.26s"
     },
     {
       "id": "M06",
@@ -128,7 +128,7 @@
       "caught": true,
       "returncode": 1,
       "syntax_or_import_hint": false,
-      "excerpt": "                break\n        assert chosen is not None\n>       assert hud(page)[\"hints\"] == 2\nE       assert 1 == 2\ntests\\test_browser.py:216: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_browser.py::test_hint_no_route_does_not_consume_charge - as...\n1 failed in 5.19s"
+      "excerpt": "                break\n        assert chosen is not None\n>       assert hud(page)[\"hints\"] == 2\nE       assert 1 == 2\ntests\\test_browser.py:216: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_browser.py::test_hint_no_route_does_not_consume_charge - as...\n1 failed in 5.23s"
     },
     {
       "id": "M10",
@@ -142,7 +142,7 @@
       "caught": true,
       "returncode": 1,
       "syntax_or_import_hint": false,
-      "excerpt": "E           assert b'{\\n  \"versi...  }\\n  ]\\n}\\n' == b'{\\n  \"versi...  }\\n  ]\\n}\\n'\nE             \nE             At index 125 diff: b'\\xef' != b'\"'\nE             Use -v to get more diff\ntests\\test_pack.py:130: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_pack.py::test_reference_data_is_byte_identical_to_input_and_manifest_matches\n1 failed in 1.02s"
+      "excerpt": "E           assert b'{\\n  \"versi...  }\\n  ]\\n}\\n' == b'{\\n  \"versi...  }\\n  ]\\n}\\n'\nE             \nE             At index 125 diff: b'\\xef' != b'\"'\nE             Use -v to get more diff\ntests\\test_pack.py:130: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_pack.py::test_reference_data_is_byte_identical_to_input_and_manifest_matches\n1 failed in 1.17s"
     }
   ]
 }

@@ -303,6 +303,40 @@ def test_win_level_three_and_wrap_to_first(make_page, oracle_levels):
     assert logs["errors"] == []
 
 
+@pytest.mark.parametrize("extra_waits,stars,turns", [(4, 2, 89), (6, 1, 91)])
+def test_win_overlay_star_boundaries_2_and_1(make_page, oracle_levels, extra_waits, stars, turns):
+    page, logs = make_page()
+    level = oracle_levels[0]
+    optimal = level.optimal()
+    assert optimal is not None
+    prefix = "".join(optimal.actions[:-1])
+    last = optimal.actions[-1]
+    candidate = prefix + ("W" * extra_waits) + last
+    state = level.initial_state()
+    for action in candidate:
+        step = level.apply(state, action)
+        assert step.ok and not step.caught
+        state = step.state
+    assert state.pos == level.exit
+    assert state.mask == level.all_mask
+    assert state.turns == turns == len(candidate)
+    expected_stars = 3 if turns == optimal.turns else 2 if turns <= optimal.turns + level.star2_extra else 1
+    assert expected_stars == stars
+    press_actions(page, candidate)
+    page.wait_for_selector('html[data-phase="won"]')
+    assert page.get_by_test_id("win-stars").get_attribute("data-stars") == str(stars)
+    assert page.get_by_test_id("win-stars").inner_text() == ("★" * stars) + ("☆" * (3 - stars))
+    summary = page.get_by_test_id("win-summary").inner_text()
+    assert f"本关 {turns} 回合" in summary
+    assert f"最优 {optimal.turns} 回合" in summary
+    assert f"最佳 {turns} 回合" in summary
+    h = hud(page)
+    assert h["turns"] == turns
+    assert h["best"] == turns
+    assert page.get_by_test_id("win-record").is_visible()
+    assert logs["errors"] == []
+
+
 def test_best_is_not_overwritten_by_a_worse_result(make_page, oracle_levels):
     page, _logs = make_page(storage_seed={"L1": 1})
     assert hud(page)["best"] == 1

@@ -23,7 +23,8 @@
 
 - 独立 oracle：L1 85、L2 104、L3 144 回合，三关 `all_valid: true`。
 - 参考成品：clean run 三关 3★、回合 85/104/144、无外网请求与无 page/console error；参考图 4/4 逐字节一致。
-- Node 自测 20 / 20；Chromium 全套 **35 passed**（24 浏览器 + 11 静态/数据/场景/证据）；Firefox 冒烟 **4 passed**（具体输出看 `tests.txt` 与 `firefox-smoke.txt`）。
+- Node 自测 20 / 20；Chromium 全套 **37 passed**（26 浏览器 + 11 静态/数据/场景/证据）；Firefox 冒烟 **4 passed**（具体输出看 `tests.txt` 与 `firefox-smoke.txt`）。
+- 星级边界：三关最优通关均为 3★；浏览器另以 L1 的 89 回合断言 2★、91 回合断言 1★（摘要、星数、最佳一致）。
 - 语义变异体 10 / 10 被指定检查捕获；每个变异只改一处规则/一份副本，且由 Node 或 Playwright 检查判否。
 - 可公开取得样本的逐文件内容哈希比较：0 个相同；未公开样本不可核验（见 `cross-check.txt` 与 `rubric.md` D4）。
 

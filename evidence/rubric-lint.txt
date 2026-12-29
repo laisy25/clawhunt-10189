@@ -1,1 +1,1 @@
-﻿RUBRIC LINT OK: 30 items, weight 100, gates 8 (F1, F4, F5, F6, F8, F9, Q1, Q2), categories V=8 F=12 Q=6 D=4, traceability covers all IDs
+RUBRIC LINT OK: 30 items, weight 100, gates 8 (F1, F4, F5, F6, F8, F9, Q1, Q2), categories V=8 F=12 Q=6 D=4, traceability covers all IDs
